@@ -47,7 +47,14 @@ namespace WpfApp2.Pages
 
         private void LogoutButton_Click(object sender, RoutedEventArgs e)
         {
-            NavigationService.Navigate(new AuthPage());
+            var result = MessageBox.Show("Вы уверены, что хотите выйти?",
+                "Подтверждение выхода", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            if (result == MessageBoxResult.Yes)
+            {
+                NavigationService.Navigate(new AuthPage());
+
+            }
+
         }
     }
 }
