@@ -4,7 +4,7 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="d3febd4bed2649e1ad835571d6caf44d" Name="Diagram1">
+      <Diagram DiagramId="bf92c81414c84a68ad213e2b3e194e52" Name="Diagram1">
         <EntityTypeShape EntityType="MuraShoesModel.Category" Width="1.5" PointX="0.75" PointY="4" IsExpanded="true" />
         <EntityTypeShape EntityType="MuraShoesModel.Order" Width="1.5" PointX="3" PointY="16.625" IsExpanded="true" />
         <EntityTypeShape EntityType="MuraShoesModel.PickupPoint" Width="1.5" PointX="0.75" PointY="14.75" IsExpanded="true" />
