@@ -24,5 +24,15 @@ namespace WpfApp2.Pages
         {
             InitializeComponent();
         }
+
+        private void GuestAuthButton_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void AuthButton_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
     }
 }
