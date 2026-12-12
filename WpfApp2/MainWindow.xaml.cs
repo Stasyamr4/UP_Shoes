@@ -40,23 +40,24 @@ namespace WpfApp2
             }
         }
 
-        private void MainFrame_Navigated(object sender, NavigationEventArgs e)
+
+        private void MainFrame_ContentRendered(object sender, EventArgs e)
         {
-            if (e.Content is AuthPage)
+            if (MainFrame.Content is AuthPage)
             {
-                BackButton.Visibility = Visibility.Collapsed;   
+                BackButton.Visibility = Visibility.Collapsed;
+                while (MainFrame.CanGoBack)
+                {
+                    MainFrame.RemoveBackEntry();
+                }
             }
             else
             {
                 BackButton.Visibility = Visibility.Visible;
             }
-        }
-
-        private void MainFrame_ContentRendered(object sender, EventArgs e)
-        {
-            if (MainFrame.Content is Page page)
+            if (MainFrame.Content is Page currentPage)
             {
-                this.Title = page.Title;
+                this.Title = currentPage.Title;
             }
         }
 

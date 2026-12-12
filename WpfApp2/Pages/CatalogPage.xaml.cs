@@ -20,13 +20,34 @@ namespace WpfApp2.Pages
     /// </summary>
     public partial class CatalogPage : Page
     {
+        User user = null;
+        List<Product> products = Core.Context.Product.ToList();
         public CatalogPage()
         {
+            InitializeComponent();
+            LoadData();
+            UserNameBox.Text = "Гость";
         }
 
-        public CatalogPage(User user)
+        public CatalogPage(User us)
         {
             InitializeComponent();
+            user = us;
+            LoadData();
+        }
+        private void LoadData()
+        {
+            ProductsList.ItemsSource = products;
+            if (user != null)
+            {
+                this.DataContext = user;
+                LogoutButton.Visibility = Visibility.Visible;
+            }
+        }
+
+        private void LogoutButton_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationService.Navigate(new AuthPage());
         }
     }
 }
