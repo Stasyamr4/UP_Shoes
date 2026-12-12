@@ -29,7 +29,7 @@ namespace WpfApp2
                 return Category?.Name;
             }
         }
-        public int Quantity
+        public int Count
         {
             get
             {
