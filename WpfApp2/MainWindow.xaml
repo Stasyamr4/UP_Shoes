@@ -8,6 +8,6 @@
         Title="ООО Обувь" Icon="/Images/Icon.png" Height="450" Width="800" MinHeight="400" MinWidth="700" Closing="Window_Closing">
     <Grid>
         <Frame x:Name="MainFrame" Source="/Pages/AuthPage.xaml" NavigationUIVisibility="Hidden" Navigated="MainFrame_Navigated" ContentRendered="MainFrame_ContentRendered"></Frame>
-        <Button x:Name="BackButton" VerticalAlignment="Bottom" HorizontalAlignment="Left" Margin="20" Padding="7" Content="Назад"></Button>
+        <Button x:Name="BackButton" VerticalAlignment="Bottom" HorizontalAlignment="Left" Margin="20" Padding="7" Content="Назад" Click="BackButton_Click"></Button>
     </Grid>
 </Window>

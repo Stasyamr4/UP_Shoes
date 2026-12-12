@@ -12,6 +12,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using WpfApp2.Pages;
 
 namespace WpfApp2
 {
@@ -27,17 +28,50 @@ namespace WpfApp2
 
         private void Window_Closing(object sender, System.ComponentModel.CancelEventArgs e)
         {
-
+            if (DialogResult == true)
+            {
+                return;
+            }
+            var result = MessageBox.Show("Вы уверены, что хотите выйти?",
+                "Подтверждение выхода", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            if (result != MessageBoxResult.Yes)
+            {
+                e.Cancel = true;
+            }
         }
 
         private void MainFrame_Navigated(object sender, NavigationEventArgs e)
         {
-
+            if (e.Content is AuthPage)
+            {
+                BackButton.Visibility = Visibility.Collapsed;   
+            }
+            else
+            {
+                BackButton.Visibility = Visibility.Visible;
+            }
         }
 
         private void MainFrame_ContentRendered(object sender, EventArgs e)
         {
+            if (MainFrame.Content is Page page)
+            {
+                this.Title = page.Title;
+            }
+        }
 
+        private void BackButton_Click(object sender, RoutedEventArgs e)
+        {
+           if (MainFrame.CanGoBack)
+            {
+                var result = MessageBox.Show("Вы уверены, что хотите вернуться назад?",
+                "Подтверждение выхода", MessageBoxButton.YesNo, MessageBoxImage.Question);
+                if (result != MessageBoxResult.Yes)
+                {
+                    return;
+                }
+                MainFrame.GoBack();
+            }
         }
     }
 }
