@@ -42,6 +42,12 @@ namespace WpfApp2.Pages
             {
                 this.DataContext = user;
                 LogoutButton.Visibility = Visibility.Visible;
+                if (user.RoleID == 1 || user.RoleID == 2)
+                {
+                    ToolsBorder.Visibility = Visibility.Visible;
+                    CountSortCombo.SelectedIndex = 0;
+                    LoadComboBoxes();
+                }
             }
         }
 
@@ -56,20 +62,66 @@ namespace WpfApp2.Pages
             }
 
         }
-
-        private void SearchTextBox_TextChanged(object sender, TextChangedEventArgs e)
+        private void LoadComboBoxes()
         {
-
+            var manuf = Core.Context.Producer?.ToList();
+            manuf.Insert(0, new Producer { Name = "Все производители" });
+            ProducerCombo.ItemsSource = manuf;
+            ProducerCombo.SelectedIndex = 0;
         }
 
-        private void DiscountComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        
+        private void UpdateProducts()
         {
+            if (CountSortCombo == null ||ProducerCombo == null || FindBox == null)
+            {
+                return;
+            }
 
+            var prod = products.AsEnumerable();
+
+            string findStr = FindBox.Text.Trim().ToLower();
+            if (!String.IsNullOrWhiteSpace(findStr))
+            {
+                prod = prod.Where(p =>
+                (p.Name ?? "").ToLower().Contains(findStr) || (p.ProducerName ?? "").ToLower().Contains(findStr) ||
+                (p.Article ?? "").ToLower().Contains(findStr) || (p.Unit ?? "").ToLower().Contains(findStr) ||
+                (p.SupplierName ?? "").ToLower().Contains(findStr) || (p.CategoryName ?? "").ToLower().Contains(findStr) ||
+                (p.Description ?? "").ToLower().Contains(findStr)
+                );
+            }
+
+            switch (CountSortCombo.SelectedIndex)
+            {
+                case 1:
+                    prod = prod.OrderBy(r => r.Price);
+                    break;
+                case 2:
+                    prod = prod.OrderByDescending(r => r.Price);
+                    break;
+            }
+
+            if (ProducerCombo.SelectedItem is Producer selectedManufacturer && selectedManufacturer.ID != 0)
+            {
+                prod = prod.Where(r => r.ProducerID == selectedManufacturer.ID);
+            }
+
+            ProductsList.ItemsSource = prod.ToList();
         }
 
-        private void SortComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private void FindBox_TextChanged(object sender, TextChangedEventArgs e)
         {
+            UpdateProducts();
+        }
 
+        private void CountSortCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            UpdateProducts();
+        }
+
+        private void ProducerCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            UpdateProducts();
         }
     }
 }
