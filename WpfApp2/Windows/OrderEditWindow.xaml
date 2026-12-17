@@ -24,11 +24,11 @@
                 <TextBlock Text="Введите код получения:" HorizontalAlignment="Center"/>
                 <TextBox x:Name="OrderCodeBox" Margin="0,5,0,10" TextWrapping="Wrap"/>
                 <TextBlock Text="Выберите пункт выдачи:" HorizontalAlignment="Center"/>
-                <ComboBox Padding="5" x:Name="PVZCombo" Margin="0,5,0,10" DisplayMemberPath="Address" SelectedValuePath="ID"/>
+                <ComboBox Padding="5" x:Name="PVZCombo" Margin="0,5,0,10" DisplayMemberPath="Name" SelectedValuePath="ID"/>
                 <TextBlock Text="Выберите статус заказа:" HorizontalAlignment="Center"/>
                 <ComboBox Padding="5" x:Name="OrderStatusCombo" Margin="0,5,0,10" DisplayMemberPath="Name" SelectedValuePath="ID"/>
                 <TextBlock Text="Выберите пользователя:" HorizontalAlignment="Center"/>
-                <ComboBox Padding="5" x:Name="OrderUserCombo" Margin="0,5,0,10" DisplayMemberPath="FullName" SelectedValuePath="ID"/>
+                <ComboBox Padding="5" x:Name="OrderUserCombo" Margin="0,5,0,10" DisplayMemberPath="Name" SelectedValuePath="ID"/>
             </StackPanel>
         </ScrollViewer>
 

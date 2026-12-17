@@ -38,9 +38,10 @@
                     <ComboBoxItem Content="Сортировка по цене (по убыванию)"></ComboBoxItem>
                 </ComboBox>
                 <ComboBox x:Name="ProducerCombo" Margin="5,0,0,0" SelectedValuePath="ID" DisplayMemberPath="Name" SelectionChanged="ProducerCombo_SelectionChanged"></ComboBox>
+                <Button x:Name="AddProductButton" Content="Добавить товар" Margin="5" Visibility="Collapsed" Click="AddProductButton_Click"/>
             </WrapPanel>
         </Border>
-        <ListView ScrollViewer.HorizontalScrollBarVisibility="Disabled" x:Name="ProductsList" Grid.Row="2" d:ItemsSource="{d:SampleData ItemCount=5}" HorizontalContentAlignment="Stretch">
+        <ListView ScrollViewer.HorizontalScrollBarVisibility="Disabled" x:Name="ProductsList" Grid.Row="2" d:ItemsSource="{d:SampleData ItemCount=5}" HorizontalContentAlignment="Stretch" SelectionChanged="ProductsList_SelectionChanged">
             <ListView.ItemTemplate>
                 <DataTemplate>
                     <Border BorderBrush="Black" BorderThickness="1" Margin="0,5" Style="{StaticResource DiscountBorder}">

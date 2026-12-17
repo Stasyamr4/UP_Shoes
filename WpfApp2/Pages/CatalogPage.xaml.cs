@@ -12,6 +12,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using WpfApp2.Windows;
 
 namespace WpfApp2.Pages
 {
@@ -46,9 +47,15 @@ namespace WpfApp2.Pages
                 {
                     OrdersButton.Visibility = Visibility.Visible;
                     ToolsBorder.Visibility = Visibility.Visible;
+
                     CountSortCombo.SelectedIndex = 0;
                     LoadComboBoxes();
+                    if (user.RoleID == 1)
+                    {
+                        AddProductButton.Visibility = Visibility.Visible;   
+                    }
                 }
+
             }
         }
 
@@ -128,6 +135,42 @@ namespace WpfApp2.Pages
         private void OrdersButton_Click(object sender, RoutedEventArgs e)
         {
             NavigationService.Navigate(new OrdersPage(user));
+        }
+
+        private void ProductsList_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (user == null || user.RoleID != 1)
+            {
+                ProductsList.SelectedItem = null;
+                return;
+            }
+
+
+            if (ProductsList.SelectedItem == null || !(ProductsList.SelectedItem is Product selectedProduct))
+            {
+                return;
+            }
+
+            ProductsList.SelectedItem = null;
+            var editWindow = new ProductEditWindow(selectedProduct);
+            if (editWindow.ShowDialog() == true)
+            {
+                RefreshProducts();
+            }
+        }
+        private void RefreshProducts()
+        {
+            products = Core.Context.Product.ToList();
+            UpdateProducts();
+        }
+        private void AddProductButton_Click(object sender, RoutedEventArgs e)
+        {
+            
+            var addProdWindow = new ProductEditWindow();
+            if (addProdWindow.ShowDialog() == true)
+            {
+                RefreshProducts();
+            }
         }
     }
 }
