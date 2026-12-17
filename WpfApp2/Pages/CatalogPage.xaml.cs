@@ -44,6 +44,7 @@ namespace WpfApp2.Pages
                 LogoutButton.Visibility = Visibility.Visible;
                 if (user.RoleID == 1 || user.RoleID == 2)
                 {
+                    OrdersButton.Visibility = Visibility.Visible;
                     ToolsBorder.Visibility = Visibility.Visible;
                     CountSortCombo.SelectedIndex = 0;
                     LoadComboBoxes();
@@ -122,6 +123,11 @@ namespace WpfApp2.Pages
         private void ProducerCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             UpdateProducts();
+        }
+
+        private void OrdersButton_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationService.Navigate(new OrdersPage(user));
         }
     }
 }
