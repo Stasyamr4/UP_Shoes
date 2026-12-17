@@ -24,7 +24,7 @@
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                     <TextBlock x:Name="UserNameBox" Text="{Binding Name}" VerticalAlignment="Center" Margin="10"/>
                     <Button x:Name="LogoutButton" Content="Выйти из аккаунта" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="10" Click="LogoutButton_Click" Visibility="Collapsed"/>
-                    <Button x:Name="OrdersButton" Content="Заказы" VerticalAlignment="Center" Margin="10"Click="OrdersButton_Click" Visibility="Collapsed"/>
+                    <Button x:Name="OrdersButton" Content="Заказы" VerticalAlignment="Center" Margin="10" Click="OrdersButton_Click" Visibility="Collapsed"/>
                 </StackPanel>
             </Grid>
         </Border>
