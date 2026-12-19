@@ -10,15 +10,15 @@
 
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="50"></RowDefinition>
-            <RowDefinition Height="Auto"></RowDefinition>
-            <RowDefinition></RowDefinition>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition/>
         </Grid.RowDefinitions>
         <Border Grid.Row="0" Background="{StaticResource AdditionalColorBrush}">
             <Grid>
                 <StackPanel HorizontalAlignment="Left" Orientation="Horizontal" VerticalAlignment="Center">
-                    <TextBlock Text="ООО Обувь" VerticalAlignment="Center" Margin="10,0,0,0"/>
-                    <Image Source="/Images/Icon.png" HorizontalAlignment="Left"/>
+                    <Image Source="/Images/Icon.png" Height="40" Margin="10,0,5,0" VerticalAlignment="Center"/>
+                    <TextBlock Text="ООО Обувь" VerticalAlignment="Center" Margin="5,0,0,0" FontWeight="Bold"/>
                 </StackPanel>
 
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
@@ -37,32 +37,32 @@
                     <Border BorderBrush="Black" BorderThickness="1" Margin="5">
                         <Grid>
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition></ColumnDefinition>
-                                <ColumnDefinition Width="150"></ColumnDefinition>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="150"/>
                             </Grid.ColumnDefinitions>
                             <StackPanel Margin="5" Grid.Column="0">
-                                <TextBlock Margin="3,5,0,0" TextWrapping="Wrap" FontWeight="Black">
-                            <Run Text="Артикул заказа: "></Run>
-                            <Run Text="{Binding OrderArticle, Mode=OneWay}"></Run>
+                                <TextBlock Margin="3,5,0,0" TextWrapping="Wrap" FontWeight="Bold">
+                                    <Run Text="Артикул заказа: "/>
+                                    <Run Text="{Binding OrderArticle, Mode=OneWay}"/>
                                 </TextBlock>
                                 <TextBlock TextWrapping="Wrap" Margin="3,5,0,0">
-                            <Run Text="Статус заказа: "></Run>
-                            <Run Text="{Binding StatusName, Mode=OneWay}"></Run>
+                                    <Run Text="Статус заказа: "/>
+                                    <Run Text="{Binding StatusName, Mode=OneWay}"/>
                                 </TextBlock>
                                 <TextBlock TextWrapping="Wrap" Margin="3,5,0,0">
-                            <Run Text="Адрес пункта выдачи заказа: "></Run>
-                            <Run Text="{Binding PickUpPointName, Mode=OneWay}"></Run>
+                                    <Run Text="Адрес пункта выдачи заказа: "/>
+                                    <Run Text="{Binding PickUpPointName, Mode=OneWay}"/>
                                 </TextBlock>
                                 <TextBlock TextWrapping="Wrap" Margin="3,5,0,0">
-                            <Run Text="Дата заказа: "></Run>
-                            <Run Text="{Binding OrderDate, Mode=OneWay, StringFormat='dd.MM.yyyy'}"></Run>
+                                    <Run Text="Дата заказа: "/>
+                                    <Run Text="{Binding DateOrder, Mode=OneWay, StringFormat='dd.MM.yyyy'}"/>
                                 </TextBlock>
                             </StackPanel>
 
                             <Border Grid.Column="1" BorderBrush="Black" BorderThickness="1" Margin="5">
-                                <TextBlock  TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center">
-                                <Run Text="Дата доставки:"></Run>
-                                <Run Text="{Binding DeliveryDate, Mode=OneWay, StringFormat='dd.MM.yyyy'}"></Run>
+                                <TextBlock TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" Margin="3">
+                                    <Run Text="Дата доставки: "/>
+                                    <Run Text="{Binding DateDelivery, Mode=OneWay, StringFormat='dd.MM.yyyy'}"/>
                                 </TextBlock>
                             </Border>
                         </Grid>

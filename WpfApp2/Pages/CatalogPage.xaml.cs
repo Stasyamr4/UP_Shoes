@@ -1,17 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 using WpfApp2.Windows;
 
 namespace WpfApp2.Pages
@@ -23,6 +14,7 @@ namespace WpfApp2.Pages
     {
         User user = null;
         List<Product> products = Core.Context.Product.ToList();
+
         public CatalogPage()
         {
             InitializeComponent();
@@ -36,6 +28,7 @@ namespace WpfApp2.Pages
             user = us;
             LoadData();
         }
+
         private void LoadData()
         {
             ProductsList.ItemsSource = products;
@@ -46,16 +39,16 @@ namespace WpfApp2.Pages
                 if (user.RoleID == 1 || user.RoleID == 2)
                 {
                     OrdersButton.Visibility = Visibility.Visible;
+                    CalcPurchaseButton.Visibility = Visibility.Visible;
                     ToolsBorder.Visibility = Visibility.Visible;
 
                     CountSortCombo.SelectedIndex = 0;
                     LoadComboBoxes();
                     if (user.RoleID == 1)
                     {
-                        AddProductButton.Visibility = Visibility.Visible;   
+                        AddProductButton.Visibility = Visibility.Visible;
                     }
                 }
-
             }
         }
 
@@ -66,22 +59,20 @@ namespace WpfApp2.Pages
             if (result == MessageBoxResult.Yes)
             {
                 NavigationService.Navigate(new AuthPage());
-
             }
-
         }
+
         private void LoadComboBoxes()
         {
             var manuf = Core.Context.Producer?.ToList();
-            manuf.Insert(0, new Producer { Name = "Все производители" });
+            manuf.Insert(0, new Producer { ID = 0, Name = "Все производители" });
             ProducerCombo.ItemsSource = manuf;
             ProducerCombo.SelectedIndex = 0;
         }
 
-        
         private void UpdateProducts()
         {
-            if (CountSortCombo == null ||ProducerCombo == null || FindBox == null)
+            if (products == null || CountSortCombo == null || ProducerCombo == null || FindBox == null)
             {
                 return;
             }
@@ -92,11 +83,18 @@ namespace WpfApp2.Pages
             if (!String.IsNullOrWhiteSpace(findStr))
             {
                 prod = prod.Where(p =>
-                (p.Name ?? "").ToLower().Contains(findStr) || (p.ProducerName ?? "").ToLower().Contains(findStr) ||
-                (p.Article ?? "").ToLower().Contains(findStr) || (p.Unit ?? "").ToLower().Contains(findStr) ||
-                (p.SupplierName ?? "").ToLower().Contains(findStr) || (p.CategoryName ?? "").ToLower().Contains(findStr) ||
-                (p.Description ?? "").ToLower().Contains(findStr)
-                );
+                    (p.Name ?? "").ToLower().Contains(findStr) ||
+                    (p.ProducerName ?? "").ToLower().Contains(findStr) ||
+                    (p.Article ?? "").ToLower().Contains(findStr) ||
+                    (p.Unit ?? "").ToLower().Contains(findStr) ||
+                    (p.SupplierName ?? "").ToLower().Contains(findStr) ||
+                    (p.CategoryName ?? "").ToLower().Contains(findStr) ||
+                    (p.Description ?? "").ToLower().Contains(findStr));
+            }
+
+            if (ProducerCombo.SelectedItem is Producer selectedManufacturer && selectedManufacturer.ID != 0)
+            {
+                prod = prod.Where(r => r.ProducerID == selectedManufacturer.ID);
             }
 
             switch (CountSortCombo.SelectedIndex)
@@ -107,11 +105,12 @@ namespace WpfApp2.Pages
                 case 2:
                     prod = prod.OrderByDescending(r => r.Price);
                     break;
-            }
-
-            if (ProducerCombo.SelectedItem is Producer selectedManufacturer && selectedManufacturer.ID != 0)
-            {
-                prod = prod.Where(r => r.ProducerID == selectedManufacturer.ID);
+                case 3:
+                    prod = prod.OrderBy(r => r.Count);
+                    break;
+                case 4:
+                    prod = prod.OrderByDescending(r => r.Count);
+                    break;
             }
 
             ProductsList.ItemsSource = prod.ToList();
@@ -137,6 +136,12 @@ namespace WpfApp2.Pages
             NavigationService.Navigate(new OrdersPage(user));
         }
 
+        private void CalcPurchaseButton_Click(object sender, RoutedEventArgs e)
+        {
+            var calcWindow = new PurchaseCalculationWindow();
+            calcWindow.ShowDialog();
+        }
+
         private void ProductsList_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (user == null || user.RoleID != 1)
@@ -144,7 +149,6 @@ namespace WpfApp2.Pages
                 ProductsList.SelectedItem = null;
                 return;
             }
-
 
             if (ProductsList.SelectedItem == null || !(ProductsList.SelectedItem is Product selectedProduct))
             {
@@ -158,14 +162,15 @@ namespace WpfApp2.Pages
                 RefreshProducts();
             }
         }
+
         private void RefreshProducts()
         {
             products = Core.Context.Product.ToList();
             UpdateProducts();
         }
+
         private void AddProductButton_Click(object sender, RoutedEventArgs e)
         {
-            
             var addProdWindow = new ProductEditWindow();
             if (addProdWindow.ShowDialog() == true)
             {

@@ -102,7 +102,7 @@ namespace WpfApp2.Windows
                 return false;
             }
 
-            DateTime orderDeliveryDate = DateTime.Today;
+            DateTime orderDeliveryDate = ordDate;
             if (!String.IsNullOrWhiteSpace(OrderDeliveryDateBox.Text))
             {
                 if (!DateTime.TryParse(OrderDeliveryDateBox.Text.Trim(), out DateTime parsedDelivery))

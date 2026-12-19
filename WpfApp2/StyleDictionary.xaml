@@ -11,45 +11,48 @@
     <SolidColorBrush x:Key="DiscountColorBrush" Color="{StaticResource DiscountColor}"/>
 
     <Style TargetType="TextBlock">
-        <Setter Property="FontFamily" Value="Times New Roman"></Setter>
-        <Setter Property="FontSize" Value="14"></Setter>
+        <Setter Property="FontFamily" Value="Times New Roman"/>
+        <Setter Property="FontSize" Value="14"/>
     </Style>
 
     <Style x:Key="OldPrice" TargetType="TextBlock">
-        <Setter Property="FontFamily" Value="Times New Roman"></Setter>
-        <Setter Property="FontSize" Value="14"></Setter>
+        <Setter Property="FontFamily" Value="Times New Roman"/>
+        <Setter Property="FontSize" Value="14"/>
         <Style.Triggers>
             <DataTrigger Binding="{Binding HasDiscount}" Value="True">
-                <Setter Property="Foreground" Value="Gray"></Setter>
+                <Setter Property="Foreground" Value="Gray"/>
                 <Setter Property="TextDecorations" Value="Strikethrough"/>
             </DataTrigger>
         </Style.Triggers>
     </Style>
 
     <Style x:Key="NewPrice" TargetType="TextBlock">
-        <Setter Property="FontFamily" Value="Times New Roman"></Setter>
-        <Setter Property="FontSize" Value="14"></Setter>
-        <Setter Property="Visibility" Value="Collapsed"></Setter>
+        <Setter Property="FontFamily" Value="Times New Roman"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Visibility" Value="Collapsed"/>
         <Style.Triggers>
             <DataTrigger Binding="{Binding HasDiscount}" Value="True">
-                <Setter Property="Visibility" Value="Visible"></Setter>
-                <Setter Property="Foreground" Value="Red"></Setter>
+                <Setter Property="Visibility" Value="Visible"/>
+                <Setter Property="Foreground" Value="Red"/>
             </DataTrigger>
         </Style.Triggers>
     </Style>
 
     <Style TargetType="Button">
-        <Setter Property="Background" Value="{StaticResource AccentColorBrush}"></Setter>
-        <Setter Property="FontFamily" Value="Times New Roman"></Setter>
-        <Setter Property="FontSize" Value="14"></Setter>
-        <Setter Property="Padding" Value="5"></Setter>
+        <Setter Property="Background" Value="{StaticResource AccentColorBrush}"/>
+        <Setter Property="FontFamily" Value="Times New Roman"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Padding" Value="5"/>
     </Style>
 
     <Style TargetType="Border" x:Key="DiscountBorder">
-        <Setter Property="Background" Value="{StaticResource MainColorBrush}"></Setter>
+        <Setter Property="Background" Value="{StaticResource MainColorBrush}"/>
         <Style.Triggers>
             <DataTrigger Binding="{Binding HasBigDiscount}" Value="True">
                 <Setter Property="Background" Value="{StaticResource DiscountColorBrush}"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding IsOutOfStock}" Value="True">
+                <Setter Property="Background" Value="LightSkyBlue"/>
             </DataTrigger>
         </Style.Triggers>
     </Style>
